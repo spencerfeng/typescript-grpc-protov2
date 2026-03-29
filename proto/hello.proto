@@ -1,0 +1,79 @@
+syntax = "proto2";
+
+package proto;
+
+option go_package = "./proto";
+
+service Greeter {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+}
+
+message HelloRequest {
+  optional string firstName = 1;
+  optional string lastName = 2;
+}
+
+message Address {
+  required string street = 1;
+  required string city = 2;
+  required string state = 3;
+  required string country = 4;
+  required string postalCode = 5;
+}
+
+message ContactInfo {
+  required string email = 1;
+  required string phone = 2;
+  repeated string alternateEmails = 3;
+}
+
+message SocialLink {
+  required string platform = 1;
+  required string url = 2;
+  optional int32 followerCount = 3;
+}
+
+message UserProfile {
+  required string userId = 1;
+  required string displayName = 2;
+  required string avatarUrl = 3;
+  required Address address = 4;
+  required ContactInfo contactInfo = 5;
+  repeated SocialLink socialLinks = 6;
+  repeated string interests = 7;
+}
+
+message ResponseMetadata {
+  required string requestId = 1;
+  optional int64 timestampMs = 2;
+  required string serverVersion = 3;
+  optional int32 processingTimeMs = 4;
+  repeated string featureFlags = 5;
+}
+
+message Stat {
+  required string name = 1;
+  optional double value = 2;
+  required string unit = 3;
+}
+
+message RelatedUser {
+  required string userId = 1;
+  required string fullName = 2;
+  required string relationship = 3;
+  optional double affinityScore = 4;
+  repeated string sharedInterests = 5;
+}
+
+message HelloResponse {
+  required string message = 1;
+  required string fullName = 2;
+  required UserProfile profile = 3;
+  required ResponseMetadata metadata = 4;
+  repeated Stat stats = 5;
+  repeated RelatedUser relatedUsers = 6;
+  repeated string tags = 7;
+  optional int32 greetingCount = 8;
+  optional bool isPremiumUser = 9;
+  optional double confidenceScore = 10;
+}
